@@ -1,0 +1,52 @@
+<div class="container mt-4">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Registro completo de familia</mat-card-title>
+      <mat-card-subtitle>Complete todos los pasos</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-horizontal-stepper #stepper linear>
+        
+        <!-- Paso 1 -->
+        <mat-step [stepControl]="formFamilia">
+          <ng-template matStepLabel>Datos de la familia</ng-template>
+          <app-familiaform [formGroup]="formFamilia"></app-familiaform>
+          <div class="mt-3">
+            <button mat-raised-button color="primary" matStepperNext>Siguiente</button>
+          </div>
+        </mat-step>
+
+        <!-- Paso 2 -->
+        <mat-step [stepControl]="formSocio">
+          <ng-template matStepLabel>Datos socioeconómicos</ng-template>
+          <app-socioeconomicoform [formGroup]="formSocio"></app-socioeconomicoform>
+          <div class="mt-3">
+            <button mat-raised-button matStepperPrevious>Atrás</button>
+            <button mat-raised-button color="primary" matStepperNext>Siguiente</button>
+          </div>
+        </mat-step>
+
+        <!-- Paso 3 -->
+        <mat-step [stepControl]="formAgro">
+          <ng-template matStepLabel>Producción agropecuaria</ng-template>
+             <app-agropecuarioform [formGroup]="formAgro"></app-agropecuarioform>
+          <div class="mt-3">
+            <button mat-raised-button matStepperPrevious>Atrás</button>
+            <button mat-raised-button color="primary" matStepperNext>Siguiente</button>
+          </div>
+        </mat-step>
+
+        <!-- Paso 4 -->
+        <mat-step [stepControl]="formPecu">
+          <ng-template matStepLabel>Inventario pecuario</ng-template>
+          <app-pecuarioform [formGroup]="formPecu"></app-pecuarioform>
+          <div class="mt-3">
+            <button mat-raised-button matStepperPrevious>Atrás</button>
+            <button mat-raised-button color="primary" (click)="onSubmit()">Guardar todo</button>
+          </div>
+        </mat-step>
+
+      </mat-horizontal-stepper>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,29 @@
+< class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Familias registradas</h2>
+    <button class="btn btn-success" routerLink="/familia/nueva">+ Nueva familia</button>
+  </div>
+<div class="row">
+  @for (f of familias; track f.id) {
+    <div class="col-md-4 col-sm-6 mb-3">
+      <mat-card class="tarjeta-familia">
+        <mat-card-header>
+          <mat-card-title>{{ f.apellido_jefe }}, {{ f.nombre_jefe }}</mat-card-title>
+          <mat-card-subtitle>{{ obtenerNombreComunidad(f.comunidad_id) }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p><strong>Integrantes:</strong> {{ f.n_integrantes }}</p>
+          <p><strong>Vivienda:</strong> {{ f.tipo_vivienda || '—' }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-icon-button color="primary" (click)="verDetalle(f.id!)">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="eliminarFamilia(f.id!, f.apellido_jefe)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  }
+</div>

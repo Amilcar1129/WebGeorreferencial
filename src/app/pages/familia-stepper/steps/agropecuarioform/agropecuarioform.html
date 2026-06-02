@@ -1,0 +1,38 @@
+<div [formGroup]="formGroup" formArrayName="cultivos">
+  <div *ngFor="let cultivo of cultivosArray.controls; let i = index">
+    <div [formGroupName]="i" class="cultivo-item">
+      <div class="row">
+        <div class="col-md-3">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Tipo de cultivo</mat-label>
+            <input matInput formControlName="tipo_cultivo" required>
+          </mat-form-field>
+        </div>
+        <div class="col-md-2">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Hectáreas</mat-label>
+            <input type="number" matInput formControlName="hectareas" required>
+          </mat-form-field>
+        </div>
+        <div class="col-md-3">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Sistema de riego</mat-label>
+            <input matInput formControlName="sistema_riego" required>
+          </mat-form-field>
+        </div>
+        <div class="col-md-3">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Producción (kg)</mat-label>
+            <input type="number" matInput formControlName="produccion_kg" required>
+          </mat-form-field>
+        </div>
+        <div class="col-md-1">
+          <button *ngIf="cultivosArray.length > 1" mat-icon-button color="warn" (click)="eliminarCultivo(i)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button mat-raised-button type="button" (click)="agregarCultivo()">+ Agregar cultivo</button>
+</div>

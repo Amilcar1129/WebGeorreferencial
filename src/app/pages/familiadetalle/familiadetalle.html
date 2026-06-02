@@ -1,0 +1,84 @@
+<div class="container-fluid mt-4">
+  @if (data) {
+    <div class="row">
+      <!-- Columna izquierda: datos generales -->
+      <div class="col-md-4 col-sm-12 mb-3">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>{{ data.familia.apellido_jefe }}, {{ data.familia.nombre_jefe }}</mat-card-title>
+            <mat-card-subtitle>Jefe de hogar</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p><strong>Integrantes:</strong> {{ data.familia.n_integrantes }}</p>
+            <p><strong>Tipo vivienda:</strong> {{ data.familia.tipo_vivienda || '—' }}</p>
+            <hr>
+            <p><strong>Comunidad:</strong> {{ data.comunidad.nombre }}</p>
+            <p><strong>Parroquia:</strong> {{ data.comunidad.parroquia || '—' }}</p>
+            <p><strong>Cantón:</strong> {{ data.comunidad.canton || '—' }}</p>
+            <p><strong>Coordenadas:</strong> {{ data.comunidad.latitud }}, {{ data.comunidad.longitud }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <!-- Columna central: socioeconómico -->
+      <div class="col-md-4 col-sm-12 mb-3">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>Datos socioeconómicos</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            @if (data && data.socioeconomico) {
+              <p><strong>Ingreso mensual:</strong> {{ data.socioeconomico.ingreso_mensual | currency:'USD' }}</p>
+              <p><strong>Nivel educativo:</strong> {{ data.socioeconomico.nivel_educativo || '—' }}</p>
+              <p><strong>Fuente ingresos:</strong> {{ data.socioeconomico.fuente_ingresos || '—' }}</p>
+              <p><strong>Servicios básicos:</strong></p>
+              <ul>
+                @for (s of data.socioeconomico.acceso_servicios; track s) {
+                  <li>{{ s }}</li>
+                } @empty {
+                  <li>No hay servicios registrados.</li>
+                }
+              </ul>
+            } @else {
+              <p>No hay información socioeconómica.</p>
+            }
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <!-- Columna derecha: tablas -->
+      <div class="col-md-4 col-sm-12 mb-3">
+        <!-- Cultivos -->
+        <mat-card class="mb-3">
+          <mat-card-header><mat-card-title>Cultivos</mat-card-title></mat-card-header>
+          <mat-card-content>
+            <table mat-table [dataSource]="data.agropecuarios" class="w-100">
+              <!-- columnas -->
+              <tr mat-header-row *matHeaderRowDef="columnasCultivos"></tr>
+              <tr mat-row *matRowDef="let row; columns: columnasCultivos;"></tr>
+            </table>
+            @if (data.agropecuarios.length === 0) {
+              <div>Sin cultivos registrados.</div>
+            }
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Animales -->
+        <mat-card>
+          <mat-card-header><mat-card-title>Animales</mat-card-title></mat-card-header>
+          <mat-card-content>
+            <table mat-table [dataSource]="data.pecuarios" class="w-100">
+              <!-- columnas -->
+              <tr mat-header-row *matHeaderRowDef="ColumnasAnimales"></tr>
+              <tr mat-row *matRowDef="let row; columns: ColumnasAnimales;"></tr>
+            </table>
+            @if (data.pecuarios.length === 0) {
+              <div>Sin animales registrados.</div>
+            }
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  }
+</div>
+ 

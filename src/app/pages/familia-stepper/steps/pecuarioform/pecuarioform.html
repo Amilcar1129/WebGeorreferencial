@@ -1,0 +1,40 @@
+<div [formGroup]="formGroup" formArrayName="animales">
+  @for (animal of animalesArray.controls; track $index) {
+    <div [formGroupName]="$index" class="animal-item">
+      <div class="row">
+        <div class="col-md-3">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Tipo de animal</mat-label>
+            <input matInput formControlName="tipo_animal" required>
+          </mat-form-field>
+        </div>
+        <div class="col-md-2">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Cantidad</mat-label>
+            <input type="number" matInput formControlName="cantidad" required>
+          </mat-form-field>
+        </div>
+        <div class="col-md-3">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Producción (litros/día)</mat-label>
+            <input type="number" matInput formControlName="produccion_litros">
+          </mat-form-field>
+        </div>
+        <div class="col-md-3">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Destino</mat-label>
+            <input matInput formControlName="destino" required>
+          </mat-form-field>
+        </div>
+        <div class="col-md-1">
+          @if (animalesArray.length > 1) {
+            <button mat-icon-button color="warn" (click)="eliminarAnimal($index)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+  <button mat-raised-button type="button" (click)="agregarAnimal()">+ Agregar animal</button>
+</div>

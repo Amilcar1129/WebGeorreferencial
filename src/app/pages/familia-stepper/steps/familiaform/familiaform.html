@@ -1,0 +1,31 @@
+<div class="row">
+  <div class="col-md-6">
+    <app-mapa #mapa [geojson]="geojsonData" (clickMarcador)="seleccionarComunidad($event)"></app-mapa>
+@if (comunidadSeleccionada) {
+  <div class="mt-2 alert alert-success">
+    <strong>Comunidad seleccionada:</strong> {{ comunidadSeleccionada.nombre }} ({{ comunidadSeleccionada.canton }})
+  </div>
+}
+  </div>
+  <div class="col-md-6">
+    <div [formGroup]="formGroup">
+      <mat-form-field appearance="fill" class="w-100 mb-3">
+        <mat-label>Apellido del jefe</mat-label>
+        <input matInput formControlName="apellido_jefe" required>
+        <mat-error>Campo obligatorio</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill" class="w-100 mb-3">
+        <mat-label>Nombre del jefe</mat-label>
+        <input matInput formControlName="nombre_jefe" required>
+      </mat-form-field>
+      <mat-form-field appearance="fill" class="w-100 mb-3">
+        <mat-label>Número de integrantes</mat-label>
+        <input type="number" matInput formControlName="n_integrantes" required>
+      </mat-form-field>
+      <mat-form-field appearance="fill" class="w-100 mb-3">
+        <mat-label>Tipo de vivienda</mat-label>
+        <input matInput formControlName="tipo_vivienda" required>
+      </mat-form-field>
+    </div>
+  </div>
+</div>

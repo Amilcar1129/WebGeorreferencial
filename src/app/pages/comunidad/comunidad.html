@@ -1,0 +1,47 @@
+<div class="container mt-4">
+  <mat-card>
+    <mat-card-title>{{ esEdicion ? 'Editar comunidad' : 'Nueva comunidad' }}</mat-card-title>
+    <mat-card-content>
+      <div class="row">
+        <div class="col-md-6">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Nombre</mat-label>
+            <input matInput [(ngModel)]="nombre" required>
+          </mat-form-field>
+        </div>
+        <div class="col-md-6">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Parroquia</mat-label>
+            <input matInput [(ngModel)]="parroquia">
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Cantón</mat-label>
+            <input matInput [(ngModel)]="canton">
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Latitud</mat-label>
+            <input type="number" step="any" matInput [(ngModel)]="latitud" required>
+          </mat-form-field>
+        </div>
+        <div class="col-md-6">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Longitud</mat-label>
+            <input type="number" step="any" matInput [(ngModel)]="longitud" required>
+          </mat-form-field>
+        </div>
+      </div>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="guardar()">Guardar</button>
+      <button mat-button routerLink="/dashboard">Cancelar</button>
+    </mat-card-actions>
+  </mat-card>
+</div>
